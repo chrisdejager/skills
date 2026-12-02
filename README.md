@@ -35,7 +35,11 @@ software-factory and code-quality name no runtime or model. The model and reason
 
 Run it once by hand first: `curl -fsSL https://raw.githubusercontent.com/chrisdejager/skills/stable/install.sh | bash`.
 
-**In Claude Code cloud sessions**: the same `curl … | bash` line in the cloud environment's setup script. It runs when the machine is built; a resumed session keeps its files, so it keeps the version it started with.
+**In Claude Code cloud sessions**: the same `curl … | bash` line in the cloud environment's setup script (user-level settings and hooks don't reach the cloud). The setup script runs once and is then cached for up to about a week, so to start every session on the latest release, a project adds this to the SessionStart hooks in its `.claude/settings.json`; it does nothing where the skills aren't installed:
+
+```json
+{ "type": "command", "command": "f=~/.local/share/agent-skills/install.sh; [ -f \"$f\" ] && bash \"$f\"; exit 0", "timeout": 60 }
+```
 
 ## Releasing
 
