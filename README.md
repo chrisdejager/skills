@@ -1,0 +1,47 @@
+# Skills
+
+Agent skills in the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`.
+
+| Folder | For | Installed by `install.sh` |
+|---|---|---|
+| [`skills/`](skills/) | coding agents | yes |
+| [`claude-app/`](claude-app/) | the Claude app (claude.ai) | no: upload by hand under *Settings → Capabilities → Skills* |
+
+## The skills
+
+- **[software-factory](skills/software-factory/SKILL.md)**: a 4-gate feature workflow (Product, Architecture, Program Design, Vertical Slices) with the user's approval at every gate, then the slices built in guided or autopilot mode by subagent roles ([`agents/`](skills/software-factory/agents/)).
+- **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, objective gates behind `make quality`.
+- **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
+- **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
+
+software-factory and code-quality name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
+
+## Install
+
+`install.sh` keeps a checkout of the `stable` branch in `~/.local/share/agent-skills` and links each skill into `~/.claude/skills` and each subagent role into `~/.claude/agents`. It never touches a real file or folder there, removes links whose skill is gone, and keeps the version it has when offline. Other runtimes: set `SKILLS_TARGET` and `AGENTS_TARGET`.
+
+**On your machine**, as a user-level hook in `~/.claude/settings.json`, so every session (worktrees too) starts on the latest release:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "bash ~/.local/share/agent-skills/install.sh" } ] }
+    ]
+  }
+}
+```
+
+Run it once by hand first: `curl -fsSL https://raw.githubusercontent.com/chrisdejager/skills/stable/install.sh | bash`.
+
+**In Claude Code cloud sessions**: the same `curl … | bash` line in the cloud environment's setup script. It runs when the machine is built; a resumed session keeps its files, so it keeps the version it started with.
+
+## Releasing
+
+Work on `main`. When a change is ready for every project: `git push origin main:stable`. Sessions pick it up when they start; a running session never changes under its feet.
+
+To use your working copy everywhere while you change skills: `install.sh --dev /path/to/skills` (remembered, so the session hook keeps it). Back to the release: `install.sh --release`.
+
+## License
+
+[MIT](LICENSE)
