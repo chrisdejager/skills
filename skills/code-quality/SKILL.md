@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests, a domain glossary, and objective gates (static analysis, CRAP, mutation testing) behind `make quality`. Use for every code change in projects that use software-factory; in autopilot mode these gates replace the user's step-by-step review.
+description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests in a test pyramid, minimal dependencies, and objective gates (static analysis, CRAP, mutation testing) behind `make quality`. Use for every code change in projects that use software-factory; in autopilot mode these gates replace the user's step-by-step review.
 ---
 
 # Code Quality
@@ -14,8 +14,17 @@ After Uncle Bob's ub-mode. Every change: make it work → make it right → comm
 - **One decision in one place.** Smallest edit that solves the problem — but don't bolt a new requirement onto an old design: design it as if it had been there from the start, and deliver that in pieces. Take complexity out before adding any.
 - **Idempotent operations.** A retry, or a rerun after a crash halfway, ends in the same state.
 - **One writer** per piece of shared mutable state, enforced by the structure.
-- **Glossary.** Keep `docs/glossary.md` with the domain terms as used in code and conversation.
+- **Minimal dependencies.** If it's ~30 lines, write it yourself, unless the package is the de-facto standard. Justify every new package in one line in the plan.
 - **Build the lever.** For repetitive, non-obvious work, do one unit by hand, then build the script that does the rest the same way.
+
+## Tests: a pyramid
+
+- **Unit and integration tests for nearly everything**: fast, many, through the real wiring where it matters (API tests through the real container, not mocks of it).
+- **Acceptance scenarios, few**: only what a non-technical person should read and confirm, in the language of the spec.
+- **End-to-end UI flows, fewer still**, once there is a UI: a handful of critical paths.
+- **UI code**: unit tests for plain logic and state; component tests through the DOM for what the user does, with the real state and a fake backend.
+- **Tests never call outside services.** They use fakes behind the same interfaces, so the suite runs offline.
+- **Isolation**: the simplest reset that works (e.g. truncate the tables between tests), until the suite gets slow.
 
 ## Make it right
 
@@ -28,12 +37,12 @@ After Uncle Bob's ub-mode. Every change: make it work → make it right → comm
   - CRAP < 10 per method: split it, test it, or both;
   - mutation testing on changed code, in two levels (user, 2026-12-01). **Logic** — the backend, and frontend code without a template (state, rules, other plain code): no surviving mutants; cover them, or delete the code as dead. **Screen components** — a UI component with a template: reported, no break (e.g. a separate mutation config without a threshold), and only their changed lines are mutated (a new file whole), while logic files are mutated whole because their rule is per file and they are cheap. Mutation testing runs incrementally, so a rerun after review fixes retests only what changed. Why: whole-file runs of the two tree screens took ~21 minutes per gate run (user, 2026-12-01). Don't chase those mutants; the pull request body lists the survivors in one short line per file, as a signal for the reviewer. Why: a screen's tests cover behaviour; killing every locator and class-binding mutant made the page spec the largest file in the repo and bought `Stryker disable` lines for mutants that are equivalent under AOT;
   - real duplication removed — but don't merge code that only looks alike;
-  - every Mermaid diagram in `docs/` parses (`make docs-check`, Mermaid's own parser; it proves the diagram renders, not that it matches the code — that is the rule above).
+  - the project's other gates, such as checks on its docs.
 - **One full gate run per slice** (user, 2026-12-01): build with the fast checks (the narrowest test, lint, build; mutation only on the logic file you are fixing), then the review, then its fixes, then one full `make test` + `make quality` (and `make e2e` where the project has it, when the slice touches a flow) on the final commit, where the agent works. That run is what the pull request body reports: which gates ran green on which commit. Why: phase 3 ran the full gates several times per slice, most of it mutation testing that a later fix made stale anyway. Whether CI runs the gates too is the project's choice (`AGENTS.md`). Now and then, e.g. at the end of a phase, mutate all code, so a weakened test cannot leave untouched code with surviving mutants.
 
 ## Commit
 
 - Small, ordered commits. Each message says why, what changed, and how it was proven.
-- **Docs travel with the code.** Docs that describe the changed code — `docs/architecture.md`, `docs/glossary.md`, `docs/debugging.md`, their Mermaid diagrams — are updated in the same commit. A unit is not done while a doc describes the old code.
+- **Docs travel with the code**: the docs that describe the changed code are updated in the same commit (living-docs).
 - Keep a log of actions and their reasons; report it when done.
 - When to commit and push: guided mode — when the user asks; autopilot — on the slice's branch, pushed with a draft pull request (see software-factory).

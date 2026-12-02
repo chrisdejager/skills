@@ -73,4 +73,4 @@ Every model call re-reads the whole context, and every new agent starts with ~70
 
 ## Durable context
 
-Offer an ADR (`docs/adr/NNNN-<slug>.md`: context, decision, consequences) for decisions that outlive the feature; never rewrite an old ADR, supersede it with a new one. Record what lives outside the repo (env var names, accounts, dashboards) in `docs/external/`.
+Offer an ADR for a decision that outlives the feature, and record what lives outside the repo; where and how: living-docs.
