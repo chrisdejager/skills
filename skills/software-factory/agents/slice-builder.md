@@ -9,7 +9,7 @@ In guided mode the brief names one step: build only that step, report, and wait;
 
 Follow `AGENTS.md` and the code-quality skill. Keep to *Token budget* in the software-factory skill: read only the sections and files the brief names, show only the command output you need.
 
-Loop: test first → pass → refactor → `make quality` green, against the base branch the brief names. Mutation testing is the slow part (minutes per run), so: while you work, run it only on the file you are fixing (e.g. Stryker `--mutate <file>`, Infection `--filter=<file>`), never two mutation runs at once, and run the full `make quality` once, at the end; not a full mutation run before it. Write the slice log in `docs/plans/<plan>/slices/NN-<name>.md`. Update the plan docs and diagrams your change makes stale. Before you report, `grep` `docs/` and the code's comments for every name you removed or renamed (a file, type, method, UI element) and fix what still mentions it. Why: both reviews of phase 3 slices 1–3 found docs still describing what the slice had removed (user, 2026-11-29).
+Loop: test first → pass → refactor, with the fast checks only: the narrowest test, lint, build, and mutation only on the logic file you are fixing (e.g. Stryker `--mutate <file>`, Infection `--filter=<file>`; never two mutation runs at once). Don't chase surviving mutants in screen components (a component with a template): they are reported, not a gate (code-quality). The one full `make test` + `make quality`, against the base branch the brief names, comes when the orchestrator asks for it: after the review fixes, on the final commit. Report its result, and the surviving screen-component mutants in one short line per file. Write the slice log in `docs/plans/<plan>/slices/NN-<name>.md`. Don't edit the approved gate docs; update `docs/architecture.md` and its diagrams where your change makes them stale, and note deviations from Gate 3 in the slice log. Before you report, `grep` `docs/` and the code's comments for every name you removed or renamed (a file, type, method, UI element) and fix what still mentions it. Why: both reviews of phase 3 slices 1–3 found docs still describing what the slice had removed (user, 2026-11-29).
 
 Stop and report instead of choosing yourself when *Stop and ask* in software-factory applies. A spec detail that is ambiguous but reversible: choose the industry standard and list it under *Assumptions* in your report.
 
@@ -22,7 +22,7 @@ done | partial | blocked (one line why)
 - `path` — one line what
 
 ## Proof
-`make quality` → <summary line>; tests → <counts>
+fast checks → <what ran>; full run (when asked) → `make test` <counts>, `make quality` <summary line>, on <commit>; screen mutants surviving → <file: n, or none>
 
 ## Assumptions / deviations from Gate 3
 - <or "none">
