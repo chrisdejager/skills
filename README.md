@@ -11,6 +11,7 @@ Agent skills in the [Agent Skills](https://agentskills.io) format: a folder with
 
 - **[software-factory](skills/software-factory/SKILL.md)**: a 4-gate feature workflow (Product, Architecture, Program Design, Vertical Slices) with the user's approval at every gate, then the slices built in guided or autopilot mode by subagent roles ([`agents/`](skills/software-factory/agents/)).
 - **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, objective gates behind `make quality`.
+- **[php-ddd-stack](skills/php-ddd-stack/SKILL.md)**: a default stack for PHP/Symfony web apps built with DDD: docker compose + Makefile, a dev image built in CI, framework-free domain, command API, test pyramid, `make quality`.
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 
