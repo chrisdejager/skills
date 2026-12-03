@@ -1,25 +1,24 @@
 #!/usr/bin/env bash
-# Installs the skills in skills/ for an agent runtime: keeps a checkout of the release branch and links
-# every skill, and every subagent role a skill ships in its agents/ folder, where the runtime looks.
-# Idempotent and quiet; safe to run at the start of every session. Never fails the caller: offline,
-# it keeps the version it has.
+# Installs the skills in skills/: keeps a checkout of the release branch and links every skill into
+# ~/.agents/skills, the shared location that Codex and Gemini CLI read. Claude Code reads only its own
+# folder, so if ~/.claude exists, skills are linked into ~/.claude/skills too, and the subagent roles a
+# skill ships in its agents/ folder into ~/.claude/agents. Idempotent and quiet; safe to run at the start
+# of every session. Never fails the caller: offline, it keeps the version it has.
 #
 #   install.sh                  clone or update the release branch, then link
 #   install.sh --dev <path>     from now on link that working copy instead (edits apply at once)
 #   install.sh --release        back to the release branch
-#
-# Settings (environment variables, defaults for Claude Code):
-#   SKILLS_REPO     https://github.com/chrisdejager/skills.git
-#   SKILLS_BRANCH   stable
-#   SKILLS_HOME     ~/.local/share/agent-skills   where the checkout lives
-#   SKILLS_TARGET   ~/.claude/skills              where skills are linked
-#   AGENTS_TARGET   ~/.claude/agents              where subagent roles are linked
 
-repo=${SKILLS_REPO:-https://github.com/chrisdejager/skills.git}
-branch=${SKILLS_BRANCH:-stable}
-home=${SKILLS_HOME:-$HOME/.local/share/agent-skills}
-skills_target=${SKILLS_TARGET:-$HOME/.claude/skills}
-agents_target=${AGENTS_TARGET:-$HOME/.claude/agents}
+repo=https://github.com/chrisdejager/skills.git
+branch=stable
+home=$HOME/.local/share/agent-skills
+
+skills_targets=("$HOME/.agents/skills")
+agents_targets=()
+if [ -d "$HOME/.claude" ]; then
+  skills_targets+=("$HOME/.claude/skills")
+  agents_targets+=("$HOME/.claude/agents")
+fi
 
 log() { echo "skills: $*" >&2; }
 
@@ -52,18 +51,21 @@ link() {
   [ "$(readlink "$2")" = "$1" ] || ln -sfn "$1" "$2"
 }
 
-mkdir -p "$skills_target" "$agents_target"
+mkdir -p "${skills_targets[@]}" "${agents_targets[@]}"
 for skill in "$source_dir"/skills/*/; do
   skill=${skill%/}
-  link "$skill" "$skills_target/$(basename "$skill")"
+  for dir in "${skills_targets[@]}"; do link "$skill" "$dir/$(basename "$skill")"; done
   for role in "$skill"/agents/*.md; do
-    [ -e "$role" ] && link "$role" "$agents_target/$(basename "$role")"
+    [ -e "$role" ] || continue
+    for dir in "${agents_targets[@]}"; do link "$role" "$dir/$(basename "$role")"; done
   done
 done
 
 # Drop links into a checkout of this repo whose skill or role no longer exists.
-for target in "$skills_target"/* "$agents_target"/*; do
-  [ -L "$target" ] && [ ! -e "$target" ] || continue
-  case "$(readlink "$target")" in "$home"/*|"${dev:-/nonexistent}"/*) rm "$target" ;; esac
+for dir in "${skills_targets[@]}" "${agents_targets[@]}"; do
+  for target in "$dir"/*; do
+    [ -L "$target" ] && [ ! -e "$target" ] || continue
+    case "$(readlink "$target")" in "$home"/*|"${dev:-/nonexistent}"/*) rm "$target" ;; esac
+  done
 done
 exit 0

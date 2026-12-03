@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills in the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`.
+How I work with coding agents: my own list of skills, put together and refined over real projects. Each one is a folder with a `SKILL.md`, in the [Agent Skills](https://agentskills.io) format.
 
 | Folder | For | Installed by `install.sh` |
 |---|---|---|
@@ -17,13 +17,17 @@ Agent skills in the [Agent Skills](https://agentskills.io) format: a folder with
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 
-None of these skills names a stack: a project records its framework, database and tools in its own `AGENTS.md`. software-factory and code-quality name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
+None of these skills names a stack: a project records its framework, database and tools in its own `AGENTS.md`. Apart from claude-cloud-docker, they name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
 
-## Install
+## Using them
 
-`install.sh` keeps a checkout of the `stable` branch in `~/.local/share/agent-skills` and links each skill into `~/.claude/skills` and each subagent role into `~/.claude/agents`. It never touches a real file or folder there, removes links whose skill is gone, and keeps the version it has when offline. Other runtimes: set `SKILLS_TARGET` and `AGENTS_TARGET`.
+Don't install everything. Read a skill, take what makes sense for you, and make it your own: copy the folder into your agent's skills folder (`~/.agents/skills` for Codex and Gemini CLI, `~/.claude/skills` for Claude Code) or into a repo's `.agents/skills`, and change what doesn't fit. They are my way of working; yours will differ.
 
-**On your machine**, as a user-level hook in `~/.claude/settings.json`, so every session (worktrees too) starts on the latest release:
+## How I keep them up to date
+
+`install.sh` keeps a checkout of the `stable` branch in `~/.local/share/agent-skills` and links each skill into `~/.agents/skills`. Claude Code reads only its own folder, so if `~/.claude` exists it also links each skill into `~/.claude/skills` and each subagent role into `~/.claude/agents`. It never touches a real file or folder there, removes links whose skill is gone, and keeps the version it has when offline. It points at this repo; in a fork, change `repo` at the top.
+
+**On my machine**, as a user-level hook in `~/.claude/settings.json`, so every session (worktrees too) starts on the latest release:
 
 ```json
 {
