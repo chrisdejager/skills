@@ -1,6 +1,7 @@
 ---
 name: way-of-working
 description: Combines the skills in this collection into one way of working — which skill applies when (software-factory for features, code-quality for every change, test-pyramid for test plans, ddd-architecture for structure, living-docs for docs, debuggability for setup and bugs, git-workflow for branches and pull requests, context-budget always). Use at the start of every session in a project whose AGENTS.md says it follows way-of-working, and whenever it is unclear which of these skills applies.
+license: MIT
 ---
 
 # Way of Working

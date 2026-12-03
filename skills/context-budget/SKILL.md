@@ -1,6 +1,7 @@
 ---
 name: context-budget
 description: Keeping an agent's context small, because every model call re-reads all of it — show only the command output you need, read files by section, batch calls, and start fewer fresh agents. Use in every working session, especially long ones, when running tests or builds, reading docs, or handing work to subagents.
+license: MIT
 ---
 
 # Context Budget

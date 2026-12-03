@@ -1,6 +1,7 @@
 ---
 name: claude-cloud-docker
 description: How to run a docker compose project in Claude Code cloud sessions — one cloud-only SessionStart hook that starts dockerd, makes containers trust the session proxy's CA and runs the project's setup, pulling private images from GHCR through the proxy, and what does not work. Use when setting up or debugging a repo or cloud environment so that docker, the project's setup or the tests run in a Claude cloud session. Not needed on a laptop or in CI.
+license: MIT
 ---
 
 # Docker compose in Claude cloud sessions

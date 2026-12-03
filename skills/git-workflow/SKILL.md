@@ -1,6 +1,7 @@
 ---
 name: git-workflow
 description: How branches and pull requests are named, started and merged — one branch per pull request named after the plan or topic, started from the latest main, merged with a merge commit (never squashed), stacked pull requests merged forward and never rebased. Use when creating a branch, opening, stacking or merging a pull request, or fixing an earlier branch in a stack.
+license: MIT
 ---
 
 # Git Workflow
