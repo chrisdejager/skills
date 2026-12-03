@@ -1,6 +1,6 @@
 # Skills
 
-How I work with coding agents: my own list of skills, put together and refined over real projects. Each one is a folder with a `SKILL.md`, in the [Agent Skills](https://agentskills.io) format.
+How I work with coding agents: my own list of skills, written, put together and refined over real projects. Each one is a folder with a `SKILL.md`, in the [Agent Skills](https://agentskills.io) format.
 
 | Folder | For | Installed by `install.sh` |
 |---|---|---|
