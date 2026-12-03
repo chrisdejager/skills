@@ -1,6 +1,7 @@
 ---
 name: "teach"
 description: "Teach the user a topic over many sessions, with each course kept in one artifact (lessons, answers, mission, learning records). Use when the user says /teach, \"teach me\", or wants to continue a course."
+license: MIT
 ---
 
 Adapted from Matt Pocock's `teach` skill (mattpocock/skills, MIT) for the Claude app.

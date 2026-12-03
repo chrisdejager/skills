@@ -1,11 +1,12 @@
 ---
 name: code-quality
 description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests, minimal dependencies, and objective gates (strict static analysis, CRAP, mutation testing). Use for every code change; where an agent works on its own, these gates replace a human's step-by-step review.
+license: MIT
 ---
 
 # Code Quality
 
-After Uncle Bob's ub-mode. Every change: make it work → make it right → commit. The project names its commands for the tests and the quality gates (usually in `AGENTS.md`).
+After Uncle Bob's [ub-mode](https://github.com/unclebob/ub-mode) (MIT, see [LICENSE](LICENSE)). Every change: make it work → make it right → commit. The project names its commands for the tests and the quality gates (usually in `AGENTS.md`).
 
 ## Make it work
 

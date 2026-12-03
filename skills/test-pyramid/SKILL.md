@@ -1,6 +1,7 @@
 ---
 name: test-pyramid
 description: Which kinds of tests a project has and how many of each — many unit tests, sociable unit tests where it matters, fewer integration tests against real infrastructure, a few acceptance scenarios, the fewest end-to-end flows — plus testing UI code, fakes for outside services and test isolation. Use when planning what to test (a test plan, a new feature or project) or deciding at which level a test belongs.
+license: MIT
 ---
 
 # Test Pyramid

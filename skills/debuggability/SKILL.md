@@ -1,6 +1,7 @@
 ---
 name: debuggability
 description: Debuggability as a design requirement for any application — a request id through responses, errors and every log line, structured logs, a log line per use case, a step debugger without a rebuild, production problems reproducible locally, and a `docs/debugging.md`. Use when setting up a project or a new service, designing its architecture, or investigating a bug, error or production problem.
+license: MIT
 ---
 
 # Debuggability

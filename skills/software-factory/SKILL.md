@@ -1,6 +1,7 @@
 ---
 name: software-factory
 description: A 4-gate feature workflow (after Dex Horthy) — Product, Architecture, Program Design, Vertical Slices — with the user's explicit approval at every gate before implementation code exists, then the slices built in guided or autopilot mode. Use when starting a new feature, a new project, or any change across several files. Not for trivial tweaks like renames, copy changes or one-line config edits.
+license: MIT
 ---
 
 # Software Factory

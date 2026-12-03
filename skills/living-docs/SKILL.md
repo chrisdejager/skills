@@ -1,6 +1,7 @@
 ---
 name: living-docs
 description: Documentation that stays true to the code — which docs a project keeps (architecture with diagrams as text, glossary, debugging, dependencies, ADRs, external resources), updated in the same commit as the code they describe, with every diagram checked by its tool's own parser; the diagram tool is asked at the start of a project. Use when changing code that a doc describes, writing or reviewing architecture docs or diagrams, recording a lasting decision, or setting up a project's docs.
+license: MIT
 ---
 
 # Living Docs

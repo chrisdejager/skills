@@ -1,6 +1,7 @@
 ---
 name: ddd-architecture
 description: How an application is structured with Domain-Driven Design, independent of language and framework — bounded contexts (core / supporting / generic) with dependencies pointing towards the core, layers with a framework-free domain enforced by an architecture test, domain events, explicit wiring over framework magic, logic kept out of the UI, and a glossary as the shared language. Use when designing, reviewing or building the structure of an application: a new context, aggregate, layer or screen, or an architecture gate.
+license: MIT
 ---
 
 # DDD Architecture
