@@ -16,6 +16,8 @@ How I work with coding agents: my own list of skills, written, put together and 
 - **[ddd-architecture](skills/ddd-architecture/SKILL.md)**: how an application is structured with DDD, whatever the stack: contexts, layers, a framework-free domain, logic out of the UI, a glossary.
 - **[living-docs](skills/living-docs/SKILL.md)**: docs that stay true to the code: which docs, Mermaid diagrams checked by Mermaid's parser, ADRs, updated in the same commit.
 - **[debuggability](skills/debuggability/SKILL.md)**: request ids, structured logs, a debugger without rebuild, production problems reproducible locally.
+- **[git-workflow](skills/git-workflow/SKILL.md)**: one branch per pull request, how it is named, merge commits, stacked pull requests merged forward.
+- **[context-budget](skills/context-budget/SKILL.md)**: keeping an agent's context small: only the output you need, targeted reads, fewer calls, fewer fresh agents.
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 
