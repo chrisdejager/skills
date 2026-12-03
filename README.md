@@ -17,7 +17,7 @@ How I work with coding agents: my own list of skills, written, put together and 
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 
-None of these skills names a stack: a project records its framework, database and tools in its own `AGENTS.md`. Apart from claude-cloud-docker, they name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
+Each skill stands on its own: none refers to another, names a stack or a command. A project's `AGENTS.md` says which skills it uses together, and records its framework, tools and commands (such as the one that runs its quality gates). Apart from claude-cloud-docker, they name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
 
 ## Using them
 
