@@ -79,19 +79,19 @@ HTML, one file per screen, no framework or build step, iterated until the user s
 # Architecture: <feature>
 
 ## Fit
-<which existing modules or services it touches, and how; a C4 context/container diagram in Mermaid>
+<which existing modules or services it touches, and how; a C4 context/container diagram>
 
 ## Domain map *(if the project uses DDD)*
-<contexts: core / supporting / generic, which way the dependencies point; a context map in Mermaid>
+<contexts: core / supporting / generic, which way the dependencies point; a context map>
 
 ## Endpoints
 <verb + route + purpose, one line each — or "none">
 
 ## Data
-<new or changed tables, with outlines of the queries that hit them; an ER diagram in Mermaid>
+<new or changed tables, with outlines of the queries that hit them; an ER diagram>
 
 ## Flow
-<the end-to-end call order of the main path; a sequence diagram in Mermaid>
+<the end-to-end call order of the main path; a sequence diagram>
 
 ## Debugging & observability *(if relevant)*
 <request ids, logs, how a production problem is reproduced locally>
@@ -113,13 +113,13 @@ external contracts): per choice the roadmap need it protects and the cheapest fo
 # Program Design: <feature>
 
 ## Files
-<every file created or changed, one line each on why it lives there; a component diagram in Mermaid>
+<every file created or changed, one line each on why it lives there; a component diagram>
 
 ## Types & signatures
 <code blocks with types and signatures, NO bodies — readable in seconds: "right" or "wrong">
 
 ## Call stack
-<per main flow, what calls what, top to bottom; sequence diagrams in Mermaid>
+<per main flow, what calls what, top to bottom; sequence diagrams>
 
 ## Test plan
 <per test file: the test names and what each asserts, before any of them exist>
