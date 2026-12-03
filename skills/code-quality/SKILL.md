@@ -19,9 +19,13 @@ After Uncle Bob's ub-mode. Every change: make it work → make it right → comm
 
 ## Tests: a pyramid
 
-- **Unit and integration tests for nearly everything**: fast, many, through the real wiring where it matters (API tests through the real application, not mocks of it).
-- **Acceptance scenarios, few**: only what a non-technical person should read and confirm, in the language of the spec.
-- **End-to-end UI flows, fewer still**, once there is a UI: a handful of critical paths.
+From many and fast to few and slow:
+
+- **Unit tests, the most**: one unit on its own, no I/O.
+- **Sociable unit tests, where it matters**: a group of units working together (a use case with its domain objects), still in memory, with fakes only at the edge.
+- **Integration tests, fewer**: real infrastructure (the database with fixtures, HTTP through the real application), for what only shows up there: mapping, queries, wiring, serialization.
+- **Acceptance scenarios, few**: only what a non-technical person should read and confirm, in the language of the spec. They are defined by who reads them, not by a level: run them at the lowest level that proves the behaviour.
+- **End-to-end flows, the fewest**, once there is a UI: through the real UI, a handful of critical paths.
 - **UI code**: unit tests for plain logic and state; component tests through the DOM for what the user does, with the real state and a fake backend.
 - **Tests never call outside services.** They use fakes behind the same interfaces, so the suite runs offline.
 - **Isolation**: the simplest reset that works (e.g. truncate the tables between tests), until the suite gets slow.
