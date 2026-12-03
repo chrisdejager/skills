@@ -33,7 +33,7 @@ Prefer what is visible in config and can be stepped through in a debugger over h
 
 ## Logic out of the UI
 
-Decisions live in plain code (domain, application, client-side state and rules); UI components only wire things together and show them. Then the logic gets the strict tests of code-quality, and a screen's tests only cover its behaviour.
+Decisions live in plain code (domain, application, client-side state and rules); UI components only wire things together and show them. Then the logic gets the strictest tests (full mutation coverage is cheap there), and a screen's tests only cover its behaviour.
 
 ## Glossary
 

@@ -24,5 +24,5 @@ A project adds what it needs (a visual design doc, a deploy doc) and lists all o
 
 - **Docs travel with the code.** A change updates the docs that describe it in the same commit. A unit is not done while a doc describes the old code.
 - **Diagrams in Mermaid**, in architecture and program-design docs, updated in the same edit as the text around them. Text and diagram never disagree.
-- **Every diagram parses**: a `make docs-check` target runs Mermaid's own parser over every diagram in `docs/` and is part of `make quality`. It proves a diagram renders, not that it matches the code; that is the rule above.
+- **Every diagram parses**: a docs check runs Mermaid's own parser over every diagram in `docs/` and is one of the project's quality gates. It proves a diagram renders, not that it matches the code; that is the rule above.
 - **One instruction file for agents**: `AGENTS.md`. No generated agent-instruction files from framework recipes or generators.

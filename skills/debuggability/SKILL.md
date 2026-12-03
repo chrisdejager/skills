@@ -5,7 +5,7 @@ description: Debuggability as a design requirement for any application — a req
 
 # Debuggability
 
-Set up early, in the first slice: adding it later means touching everything.
+Set up early, at the start of a project: adding it later means touching everything.
 
 - **A request id per request**, taken from the incoming header or generated, returned in the response headers and error bodies, and on every log line. One id finds everything a request did.
 - **Structured logs** (one JSON object per line) to stderr; the runtime collects them. No log files inside the container.
@@ -14,4 +14,4 @@ Set up early, in the first slice: adding it later means touching everything.
 - **Production problems reproducible locally**: the same images and config as production, and a way to load production-like data.
 - **`docs/debugging.md`**: how to find a request by its id, attach the debugger, and reproduce a production problem locally.
 
-When a bug is found: reproduce it in a test first, then fix the cause (code-quality, *Root causes*).
+When a bug is found: reproduce it in a test first, then fix the cause.
