@@ -64,6 +64,6 @@ To use your working copy everywhere while you change skills: `install.sh --dev /
 ## Credits
 
 - **code-quality** is adapted from [ub-mode](https://github.com/unclebob/ub-mode) by Robert C. Martin (MIT); its folder carries both copyright notices.
-- **teach** is adapted from the `teach` skill in [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT); its folder carries both copyright notices.
+- **teach** is inspired by the `teach` skill in [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock; the text is my own.
 - **software-factory** follows the gated workflow Dex Horthy describes; the text is my own.
 - **test-pyramid** uses the terms of Martin Fowler's [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html).
