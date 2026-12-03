@@ -79,19 +79,19 @@ HTML, one file per screen, no framework or build step, iterated until the user s
 # Architecture: <feature>
 
 ## Fit
-<which existing modules or services it touches, and how; a C4 context/container diagram in Mermaid>
+<which existing modules or services it touches, and how; a C4 context/container diagram>
 
 ## Domain map *(if the project uses DDD)*
-<contexts: core / supporting / generic, which way the dependencies point; a context map in Mermaid>
+<contexts: core / supporting / generic, which way the dependencies point; a context map>
 
 ## Endpoints
 <verb + route + purpose, one line each — or "none">
 
 ## Data
-<new or changed tables, with outlines of the queries that hit them; an ER diagram in Mermaid>
+<new or changed tables, with outlines of the queries that hit them; an ER diagram>
 
 ## Flow
-<the end-to-end call order of the main path; a sequence diagram in Mermaid>
+<the end-to-end call order of the main path; a sequence diagram>
 
 ## Debugging & observability *(if relevant)*
 <request ids, logs, how a production problem is reproduced locally>
@@ -113,13 +113,13 @@ external contracts): per choice the roadmap need it protects and the cheapest fo
 # Program Design: <feature>
 
 ## Files
-<every file created or changed, one line each on why it lives there; a component diagram in Mermaid>
+<every file created or changed, one line each on why it lives there; a component diagram>
 
 ## Types & signatures
 <code blocks with types and signatures, NO bodies — readable in seconds: "right" or "wrong">
 
 ## Call stack
-<per main flow, what calls what, top to bottom; sequence diagrams in Mermaid>
+<per main flow, what calls what, top to bottom; sequence diagrams>
 
 ## Test plan
 <per test file: the test names and what each asserts, before any of them exist>
@@ -135,9 +135,10 @@ external contracts): per choice the roadmap need it protects and the cheapest fo
 
 Build order. Every slice ends in a working, testable state and a feedback moment.
 
-1. **Tracer bullet** — <hardcoded/mocked, wired end to end: it does almost nothing, but it runs>. Proof: <…>
-2. **<real happy path>** — <…>. Proof: <…>
-3. **<one capability: a rule, an error case, an edge case, polish>** — <…>. Proof: <…>
+1. **Tracer bullet** — <hardcoded/mocked, wired end to end: it does almost nothing, but it runs>. Proof: <…>. Depends on: none
+2. **<real happy path>** — <…>. Proof: <…>. Depends on: 1
+3. **<one capability: a rule, an error case, an edge case, polish>** — <…>. Proof: <…>. Depends on: <2, or the slices whose code it changes>
+4. **<another capability>** — <…>. Proof: <…>. Depends on: 2 (independent of 3: can be built at the same time)
 ```
 
 Never horizontal (all database, then all services, then all UI, nothing testable until the end).
