@@ -135,9 +135,10 @@ external contracts): per choice the roadmap need it protects and the cheapest fo
 
 Build order. Every slice ends in a working, testable state and a feedback moment.
 
-1. **Tracer bullet** — <hardcoded/mocked, wired end to end: it does almost nothing, but it runs>. Proof: <…>
-2. **<real happy path>** — <…>. Proof: <…>
-3. **<one capability: a rule, an error case, an edge case, polish>** — <…>. Proof: <…>
+1. **Tracer bullet** — <hardcoded/mocked, wired end to end: it does almost nothing, but it runs>. Proof: <…>. Depends on: none
+2. **<real happy path>** — <…>. Proof: <…>. Depends on: 1
+3. **<one capability: a rule, an error case, an edge case, polish>** — <…>. Proof: <…>. Depends on: <2, or the slices whose code it changes>
+4. **<another capability>** — <…>. Proof: <…>. Depends on: 2 (independent of 3: can be built at the same time)
 ```
 
 Never horizontal (all database, then all services, then all UI, nothing testable until the end).
