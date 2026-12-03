@@ -9,15 +9,17 @@ How I work with coding agents: my own list of skills, written, put together and 
 
 ## The skills
 
+- **[way-of-working](skills/way-of-working/SKILL.md)**: the skills below combined into one way of working: which one applies when. A project opts in with one line in its `AGENTS.md`.
 - **[software-factory](skills/software-factory/SKILL.md)**: a 4-gate feature workflow (Product, Architecture, Program Design, Vertical Slices) with the user's approval at every gate, then the slices built in guided or autopilot mode by subagent roles ([`agents/`](skills/software-factory/agents/)).
-- **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, a test pyramid, objective gates behind `make quality`.
+- **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, objective gates (static analysis, CRAP, mutation testing).
+- **[test-pyramid](skills/test-pyramid/SKILL.md)**: which kinds of tests and how many: unit, sociable unit, integration, acceptance, end-to-end.
 - **[ddd-architecture](skills/ddd-architecture/SKILL.md)**: how an application is structured with DDD, whatever the stack: contexts, layers, a framework-free domain, logic out of the UI, a glossary.
 - **[living-docs](skills/living-docs/SKILL.md)**: docs that stay true to the code: which docs, Mermaid diagrams checked by Mermaid's parser, ADRs, updated in the same commit.
 - **[debuggability](skills/debuggability/SKILL.md)**: request ids, structured logs, a debugger without rebuild, production problems reproducible locally.
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 
-Each skill stands on its own: none refers to another, names a stack or a command. A project's `AGENTS.md` says which skills it uses together, and records its framework, tools and commands (such as the one that runs its quality gates). Apart from claude-cloud-docker, they name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
+Each skill stands on its own: none refers to another, names a stack or a command. Only way-of-working combines them. A project's `AGENTS.md` says it follows way-of-working (or names the skills it uses), and records its framework, tools and commands (such as the one that runs its quality gates). Apart from claude-cloud-docker, they name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
 
 ## Using them
 

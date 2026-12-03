@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests in a test pyramid, minimal dependencies, and objective gates (strict static analysis, CRAP, mutation testing). Use for every code change; where an agent works on its own, these gates replace a human's step-by-step review.
+description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests, minimal dependencies, and objective gates (strict static analysis, CRAP, mutation testing). Use for every code change; where an agent works on its own, these gates replace a human's step-by-step review.
 ---
 
 # Code Quality
@@ -17,15 +17,6 @@ After Uncle Bob's ub-mode. Every change: make it work → make it right → comm
 - **Minimal dependencies.** If it's ~30 lines, write it yourself, unless the package is the de-facto standard. Justify every new package in one line.
 - **Build the lever.** For repetitive, non-obvious work, do one unit by hand, then build the script that does the rest the same way.
 
-## Tests: a pyramid
-
-- **Unit and integration tests for nearly everything**: fast, many, through the real wiring where it matters (API tests through the real application, not mocks of it).
-- **Acceptance scenarios, few**: only what a non-technical person should read and confirm, in the language of the spec.
-- **End-to-end UI flows, fewer still**, once there is a UI: a handful of critical paths.
-- **UI code**: unit tests for plain logic and state; component tests through the DOM for what the user does, with the real state and a fake backend.
-- **Tests never call outside services.** They use fakes behind the same interfaces, so the suite runs offline.
-- **Isolation**: the simplest reset that works (e.g. truncate the tables between tests), until the suite gets slow.
-
 ## Make it right
 
 - **Root causes.** Reproduce the bug in a test, fix the cause. A guard that hides the crash is not a fix.
@@ -33,12 +24,12 @@ After Uncle Bob's ub-mode. Every change: make it work → make it right → comm
 - **Refactor under pinned behaviour**: tests first, then structure, then proof nothing changed.
 - **A test is code too.** Before adding a test, look for one to extend (a row in a table-driven test, an extra assertion in the test that already sets up that state). When code is simplified or removed, its tests go with it. Mutation testing never reports that a test has become redundant, so you have to look. Why: unchecked, test code quietly grows to twice the size of the code it tests.
 - **The quality gates are green** before a change counts as done:
-  - static analysis at the strictest level — no ignores, no baseline additions; for typed languages, a strict build and the type-aware lint rules;
-  - CRAP < 10 per method: split it, test it, or both;
-  - mutation testing on changed code, in two levels. **Logic** — backend code, and UI code without a template (state, rules, other plain code): no surviving mutants; cover them, or delete the code as dead. Logic files are mutated whole: the rule is per file and they are cheap. **Screen components** — UI components with a template: only their changed lines are mutated (a new file whole), and survivors are reported, not a gate (e.g. a separate mutation config without a threshold). Don't chase them; list them in one short line per file for the reviewer. Why: a screen's tests cover behaviour; killing every locator and class-binding mutant makes the screen's test the largest file in the repo and buys suppression comments for equivalent mutants, while whole-file runs on screens take many minutes per run;
-  - real duplication removed — but don't merge code that only looks alike;
+  - strict static analysis, never silenced: no ignores, no baseline additions;
+  - CRAP < 10 per function: split it, test it, or both;
+  - mutation testing on changed code: cover the uncovered, kill the survivors, delete dead code. In UI components with a template, survivors are reported, not chased: a screen's tests cover behaviour, not every binding;
+  - real duplication removed, but not code that only looks alike;
   - the project's other gates, such as checks on its docs.
-- **Fast checks while building, the full gates once.** While building: the narrowest test, lint, build, and mutation only on the logic file you are fixing. The full test suite and all quality gates run once, on the final commit of a change (after its review fixes), and that run is the proof the change reports: which gates ran green on which commit. Mutation testing runs incrementally, so a rerun retests only what changed. Why: full gates are slow, mostly mutation testing, and a later fix makes an earlier full run stale anyway. Now and then mutate all code, so a weakened test cannot leave untouched code with surviving mutants.
+- **Check small, prove once.** While building, run only the fastest check that covers the change. Run the full tests and gates once, on the final commit: that run is the proof. Now and then, mutate all code.
 
 ## Commit
 
