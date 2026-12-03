@@ -10,12 +10,14 @@ Agent skills in the [Agent Skills](https://agentskills.io) format: a folder with
 ## The skills
 
 - **[software-factory](skills/software-factory/SKILL.md)**: a 4-gate feature workflow (Product, Architecture, Program Design, Vertical Slices) with the user's approval at every gate, then the slices built in guided or autopilot mode by subagent roles ([`agents/`](skills/software-factory/agents/)).
-- **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, objective gates behind `make quality`.
-- **[php-ddd-stack](skills/php-ddd-stack/SKILL.md)**: a default stack for PHP/Symfony web apps built with DDD: docker compose + Makefile, a dev image built in CI, framework-free domain, command API, test pyramid, `make quality`.
+- **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, a test pyramid, objective gates behind `make quality`.
+- **[ddd-architecture](skills/ddd-architecture/SKILL.md)**: how an application is structured with DDD, whatever the stack: contexts, layers, a framework-free domain, logic out of the UI, a glossary.
+- **[living-docs](skills/living-docs/SKILL.md)**: docs that stay true to the code: which docs, Mermaid diagrams checked by Mermaid's parser, ADRs, updated in the same commit.
+- **[debuggability](skills/debuggability/SKILL.md)**: request ids, structured logs, a debugger without rebuild, production problems reproducible locally.
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 
-software-factory and code-quality name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
+None of these skills names a stack: a project records its framework, database and tools in its own `AGENTS.md`. software-factory and code-quality name no runtime or model. The model and reasoning effort per subagent role are the user's choice; project specifics, such as whether CI runs the gates, go in the project's `AGENTS.md`.
 
 ## Install
 
