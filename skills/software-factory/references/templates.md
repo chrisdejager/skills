@@ -56,6 +56,9 @@ Decisions for slice N:
 ## Success metric
 <one real number (conversion, time, taps, tickets, …) and how it is measured>
 
+## Appetite *(if relevant)*
+<how much time this is worth, and what that rules out>
+
 ## Announcement — the blog post before the feature
 <3–6 sentences announcing it to users. If you can't write this, you're building the wrong thing.>
 
