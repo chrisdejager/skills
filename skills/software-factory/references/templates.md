@@ -8,6 +8,8 @@ section out only with a reason ("no UI", "none"). Sections marked *(if relevant)
 ```markdown
 # Status: <feature>
 
+Source: <`docs/briefs/<name>/brief.md`, phase N> — or "none"
+
 - Gate 1 — Product: pending | in progress | APPROVED <date>
 - Gate 2 — Architecture: pending | in progress | APPROVED <date>
 - Gate 3 — Program Design: pending | in progress | APPROVED <date>
@@ -49,6 +51,8 @@ Decisions for slice N:
 
 ```markdown
 # Product: <feature>
+
+Source: <`docs/briefs/<name>/brief.md`, phase N> — or "none"
 
 ## Problem
 <the problem in the end user's words, not the developer's>

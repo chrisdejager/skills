@@ -25,7 +25,7 @@ A project opts in with one line in its `AGENTS.md` ("This project follows way-of
 
 ## How they fit together
 
-- discovery ends in a product brief; software-factory's Gate 1 starts from it. Without a brief, software-factory checks for itself whether an idea is ready, and offers a short exploration when it isn't.
+- discovery ends in a product brief in `docs/briefs/<name>/`, split into phases. software-factory plans one phase at a time from it: the user names the brief, and the plan records it as its source. Without a brief, software-factory checks for itself whether an idea is ready, and offers a short exploration when it isn't.
 - software-factory decides **when** code is built, reviewed and proven; the other skills decide **how**. Its subagent roles follow `AGENTS.md`, and through it this skill and every skill above.
 - code-quality's quality gates include the project's docs check (living-docs) and run on every slice.
 - The tests code-quality asks for land at the level test-pyramid gives them.
