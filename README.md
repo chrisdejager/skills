@@ -10,6 +10,7 @@ How I work with coding agents: my own list of skills, written, put together and 
 ## The skills
 
 - **[way-of-working](skills/way-of-working/SKILL.md)**: the skills below combined into one way of working: which one applies when. A project opts in with one line in its `AGENTS.md`.
+- **[discovery](skills/discovery/SKILL.md)**: find out what to build before planning it: the problem, an appetite, a rough throwaway prototype in a timebox, optionally mockups shown to interested people with good questions, and a product brief harvested from it, split into phases that are planned one at a time.
 - **[software-factory](skills/software-factory/SKILL.md)**: a 4-gate feature workflow (Product, Architecture, Program Design, Vertical Slices) with the user's approval at every gate, then the slices built in guided or autopilot mode by subagent roles ([`agents/`](skills/software-factory/agents/)).
 - **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, objective gates (static analysis, CRAP, mutation testing).
 - **[test-pyramid](skills/test-pyramid/SKILL.md)**: which kinds of tests and how many: unit, sociable unit, integration, acceptance, end-to-end.
@@ -66,4 +67,5 @@ To use your working copy everywhere while you change skills: `install.sh --dev /
 - **code-quality** is adapted from [ub-mode](https://github.com/unclebob/ub-mode) by Robert C. Martin (MIT); its folder carries both copyright notices.
 - **teach** is inspired by the `teach` skill in [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock; the text is my own.
 - **software-factory** follows the gated workflow Dex Horthy describes; the text is my own.
+- **discovery** uses the appetite from Ryan Singer's [Shape Up](https://basecamp.com/shapeup), the questions of Rob Fitzpatrick's *The Mom Test*, and the split of discovery and delivery from Marty Cagan and Jeff Patton's dual-track agile; the text is my own.
 - **test-pyramid** uses the terms of Martin Fowler's [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html).
