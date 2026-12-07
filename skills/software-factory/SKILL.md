@@ -28,7 +28,12 @@ At each gate: write the doc, summarize the decisions in at most ~10 bullets with
 1. **Product** — the problem in the end user's words, a success metric (one real number and how it is measured), the announcement post, one plain-HTML mockup per screen, iterated until the user says "yes, that". If the project has a visual design doc (`docs/design.md`), the mockups follow it; a UI element it doesn't cover yet is designed with rendered options the user picks from, and added to that doc in the same gate. No tech talk: databases, schemas, endpoints, architecture and file names move to Gate 2.
 2. **Architecture** — read the existing code first; never design against an imagined codebase. Fit, endpoints, data (with outlines of the queries), main flow, external dependencies (env var names only). **Design for the current phase, except one-way doors.** Later roadmap items get no design, abstraction or extension point of their own. A choice that is expensive or impossible to undo later — the data model and identities, data that cannot be fetched again, external contracts — is decided now against the roadmap, in its cheapest form that keeps the road open, and listed under *One-way doors*. Why: ideas change once things get concrete, and agents tend to build the whole end goal they read in a spec; but a wrong data model or data never stored can't be refactored away. This only holds while change stays cheap: the project's tests and quality gates run from slice 1.
 3. **Program design** — files, types and signatures without bodies (readable in seconds: "right" or "wrong"), main flows, test plan, and the least confident decisions, numbered.
-4. **Slices** — one line per slice, with what it depends on (`depends on: 2`, or `none`). Slice 1 is a tracer bullet end to end, slice 2 the real happy path, then one capability per slice. Never horizontal. Two slices are independent when neither depends on the other and they change no code in common (shared docs such as `docs/architecture.md` don't count).
+4. **Slices** — per slice a heading, one line on what the user can do after it, and what it depends on (`depends on: 2`, or `none`):
+   - slice 1: a walking skeleton — the real architecture, end to end, with as little behaviour as possible; fakes only where the tests keep using them;
+   - slice 2: the real happy path;
+   - then one capability per slice.
+
+   Never horizontal. Two slices are independent when neither depends on the other and they change no code in common (shared docs such as `docs/architecture.md` don't count).
 
 ## Building the slices
 
