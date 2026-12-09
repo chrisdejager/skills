@@ -22,6 +22,13 @@ The structure of an application, whatever its language or framework. The concret
 - **Framework at the edges only.** Application code is plain code too; the framework wires it up and talks to the outside world.
 - Persistence mapping lives outside the domain. Concurrency control (aggregate versions, optimistic locking) is an infrastructure concern, not a domain method.
 
+## Structure shows what belongs together
+
+- **First the context, then its layers, and features only inside the UI layer**, a client's code included (`items/domain`, `items/data`, `items/ui/<feature>`). Why: the layers stay visible, and a change to one screen stays in one folder.
+- **The folders match the boxes of the architecture diagram**, so the diagram, its code map and the folders name the same groups.
+- **A lint rule keeps the framework out of a client's domain folder**, as the architecture test does on the server.
+- **A component doesn't reach into another component's markup** (no selectors into its DOM): it goes through state, an input or an id the two share.
+
 ## The model
 
 - Aggregates guard their own invariants. A rule spanning aggregates lives in a domain service.
