@@ -15,7 +15,7 @@ How I work with coding agents: my own list of skills, written, put together and 
 - **[code-quality](skills/code-quality/SKILL.md)**: how code is written and verified on every change: test first, illegal states impossible, objective gates (static analysis, CRAP, mutation testing).
 - **[test-pyramid](skills/test-pyramid/SKILL.md)**: which kinds of tests and how many: unit, sociable unit, integration, acceptance, end-to-end.
 - **[ddd-architecture](skills/ddd-architecture/SKILL.md)**: how an application is structured with DDD, whatever the stack: contexts, layers, a framework-free domain, logic out of the UI, a glossary.
-- **[living-docs](skills/living-docs/SKILL.md)**: docs that stay true to the code: which docs, diagrams as text in a tool chosen per project and checked by its parser, ADRs, updated in the same commit.
+- **[living-docs](skills/living-docs/SKILL.md)**: docs that stay true to the code: which docs, diagrams as text in a tool chosen per project and checked by its parser, ADRs, updated in the same commit; a short README with the details in a reference.
 - **[debuggability](skills/debuggability/SKILL.md)**: request ids, structured logs, a debugger without rebuild, production problems reproducible locally.
 - **[git-workflow](skills/git-workflow/SKILL.md)**: one branch per pull request, how it is named, merge commits, stacked pull requests merged forward.
 - **[context-budget](skills/context-budget/SKILL.md)**: keeping an agent's context small: only the output you need, targeted reads, fewer calls, fewer fresh agents.

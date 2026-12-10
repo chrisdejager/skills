@@ -1,6 +1,6 @@
 ---
 name: ddd-architecture
-description: How an application is structured with Domain-Driven Design, independent of language and framework — bounded contexts (core / supporting / generic) with dependencies pointing towards the core, layers with a framework-free domain enforced by an architecture test, domain events, explicit wiring over framework magic, logic kept out of the UI, and a glossary as the shared language. Use when designing, reviewing or building the structure of an application: a new context, aggregate, layer or screen, or an architecture gate.
+description: How an application is structured with Domain-Driven Design, independent of language and framework — bounded contexts (core / supporting / generic) with dependencies pointing towards the core, layers with a framework-free domain enforced by an architecture test, folders that follow contexts and layers, domain events, explicit wiring over framework magic, logic kept out of the UI, and a glossary as the shared language. Use when designing, reviewing or building the structure of an application: a new context, aggregate, layer or screen, or an architecture gate.
 license: MIT
 ---
 
@@ -18,9 +18,14 @@ The structure of an application, whatever its language or framework. The concret
 ## Layers
 
 - Per context: `Domain`, `Application`, `Infrastructure`, `UI`. A shared module holds technical building blocks only, never domain concepts.
-- **The domain is plain code**: no framework, no ORM, no I/O. An architecture test enforces it, so a violation fails the build instead of a review.
+- **The domain is plain code**: no framework, no ORM, no I/O. An architecture test enforces it (in a client, a lint rule on the domain folder), so a violation fails the build instead of a review.
 - **Framework at the edges only.** Application code is plain code too; the framework wires it up and talks to the outside world.
 - Persistence mapping lives outside the domain. Concurrency control (aggregate versions, optimistic locking) is an infrastructure concern, not a domain method.
+
+## Structure shows what belongs together
+
+- **First the context, then its layers, and features only inside the UI layer**, in a client (a frontend or app) too: `items/domain`, `items/application`, `items/infrastructure`, `items/ui/<feature>`. Why: the layers stay visible, and a change to one screen stays in one folder.
+- **The folders match the boxes of the architecture diagram**, so the diagram and the code name the same groups.
 
 ## The model
 
@@ -35,6 +40,8 @@ Prefer what is visible in config and can be stepped through in a debugger over h
 ## Logic out of the UI
 
 Decisions live in plain code (domain, application, client-side state and rules); UI components only wire things together and show them. Then the logic gets the strictest tests (full mutation coverage is cheap there), and a screen's tests only cover its behaviour.
+
+A component doesn't reach into another component's internals, such as selectors into its markup: it goes through state, an input or an id the two share.
 
 ## Glossary
 

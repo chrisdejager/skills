@@ -18,7 +18,7 @@ A project opts in with one line in its `AGENTS.md` ("This project follows way-of
 | Planning what to test (the test plan at Gate 3) or deciding at which level a test belongs | **test-pyramid** |
 | Every code change | **code-quality** |
 | Designing or changing the structure: a context, aggregate, layer or screen; the architecture gate | **ddd-architecture** |
-| Code changes that a doc describes; a lasting decision; setting up docs | **living-docs** |
+| Code changes that a doc describes; a lasting decision; setting up docs; a README or other user docs | **living-docs** |
 | Setting up a project or service; investigating a bug or production problem | **debuggability** |
 | Creating a branch; opening, stacking or merging a pull request | **git-workflow** |
 | Always: running commands, reading files, handing work to subagents | **context-budget** |

@@ -10,13 +10,13 @@ The user wants to learn a topic over many sessions. One course has one mission a
 
 ## Where things live
 
-- **The course artifact** holds everything: every page of the course, and in its `db` the mission, learning records, teaching preferences and all attempts (see Course artifact). It is titled with the course name (set in the mission, never changes, distinctive enough to search on: "Go leren", not "Go").
+- **The course artifact** holds everything: every page of the course, and in its `db` the mission, learning records, teaching preferences and all attempts (see Course artifact). It is titled with the course name (set in the mission, never changes, distinctive enough to search on: "Learning Go", not "Go").
 - **The artifact folder `teach`** holds all course artifacts. Reuse it if it exists; create it in the first session otherwise.
 - Never put the course, progress, answers or learning records in the user's general memory. Background the user's general memory already holds (e.g. prior experience) may be offered as a suggestion in the mission interview; it goes into the course only once the user confirms it.
 
 ## Each session
 
-1. Find the course: from the user's words ("next lesson Go leren") and the `teach` folder. Several courses and it's unclear which? Ask. Then read the mission, learning records, preferences and all attempts of the last few lessons from the course `db`.
+1. Find the course: from the user's words ("next lesson learning Go") and the `teach` folder. Several courses and it's unclear which? Ask. Then read the mission, learning records, preferences and all attempts of the last few lessons from the course `db`.
 2. No mission, or a vague one? Interview the user (see Mission), show the draft, and save it only after they confirm it. In the first session, also create the course artifact and file it in the `teach` folder.
 3. Teach what the user asks for, or otherwise the next step on the route (see Mission) that fits their zone of proximal development: challenged just enough.
 4. Build the lesson. Then ask with `AskUserQuestion`: "Have you done the lesson?" (yes / not yet). On yes, read its attempts, propose learning records, and offer the next lesson; build it only when the user accepts. If the chat is getting long, suggest starting a new chat for it instead. On not yet, that's fine: the next session picks it up.
