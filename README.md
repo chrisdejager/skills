@@ -18,7 +18,6 @@ How I work with coding agents: my own list of skills, written, put together and 
 - **[debuggability](skills/debuggability/SKILL.md)**: request ids, structured logs, a debugger without rebuild, production problems reproducible locally.
 - **[git-workflow](skills/git-workflow/SKILL.md)**: one branch per pull request, how it is named, merge commits, stacked pull requests merged forward.
 - **[context-budget](skills/context-budget/SKILL.md)**: keeping an agent's context small: only the output you need, targeted reads, fewer calls, fewer fresh agents.
-- **[health-review](skills/health-review/SKILL.md)**: a periodic review of a codebase's health as a whole (structure, duplication, drift between code and docs, practice, unenforced gates); runs only when asked.
 - **[claude-cloud-docker](skills/claude-cloud-docker/SKILL.md)**: running a docker compose project in Claude Code cloud sessions.
 - **[teach](claude-app/teach/SKILL.md)** (Claude app): learn a topic over many sessions, each course kept in one artifact.
 

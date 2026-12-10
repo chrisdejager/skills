@@ -29,14 +29,13 @@ After Uncle Bob's [ub-mode](https://github.com/unclebob/ub-mode) (MIT, see [LICE
   - CRAP < 10 per function: split it, test it, or both;
   - mutation testing on changed code: cover the uncovered, kill the survivors, delete dead code. In UI components with a template, survivors are reported, not chased: a screen's tests cover behaviour, not every binding;
   - real duplication removed, but not code that only looks alike;
-  - the formatter in check mode: a tool that is configured is also enforced;
+  - every tool the project configures runs as a gate, the formatter in check mode and the linter included: a configured tool that nothing enforces is ignored;
   - the project's other gates, such as checks on its docs.
 - **Check small, prove once.** While building, run only the fastest check that covers the change. Run the full tests and gates once, on the final commit: that run is the proof. Now and then, mutate all code.
 
 ## Comments
 
-- **A comment says why**, or a rule the code can't show, in full sentences. Not what the code says, and not where the
-  code came from (a plan, a gate, a slice): that is what the commit message is for.
+- **A comment says why**, or a rule the code can't show, in full sentences. Not what the code says, and not where the code came from (a plan, a gate, a slice): that is what the commit message is for.
 - **Where two places belong together and the structure doesn't show it**, one names the other (a file, a function).
 
 ## Commit

@@ -24,7 +24,7 @@ A project adds what it needs (a visual design doc, a deploy doc) and lists all o
 ## Rules
 
 - **A doc is a map, not a retelling.** It names the parts, what each is for and why, and how they connect. Behaviour is stated by the tests and the code; a doc doesn't repeat details they hold (timings, keys, ids, orders). Each fact lives in one place; other places link to it. Why: every retold detail is one more place that drifts.
-- **The current state only.** A replaced decision leaves the doc; git and the frozen plans keep it. No strikethrough history.
+- **The current state only.** A replaced decision leaves the doc; git keeps the old text. No strikethrough history. ADRs are the exception: they record decisions and are superseded, never edited.
 - **Docs travel with the code.** A change updates the docs that describe it in the same commit. A unit is not done while a doc describes the old code.
 - **Ask for the diagram tool at the start of a project**, and record the answer in `AGENTS.md`. Offer tools whose diagrams are text in the repo, so they are reviewed and changed with the code: Mermaid (renders on GitHub and GitLab without extra tooling; the usual default), PlantUML, D2 or Structurizr (C4 models). Don't reopen it later.
 - **Diagrams in the chosen tool**, in architecture and program-design docs, updated in the same edit as the text around them. Text and diagram never disagree.

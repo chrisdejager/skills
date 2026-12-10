@@ -1,6 +1,6 @@
 ---
 name: way-of-working
-description: Combines the skills in this collection into one way of working — which skill applies when (software-factory for features, code-quality for every change, test-pyramid for test plans, ddd-architecture for structure, living-docs for docs, debuggability for setup and bugs, git-workflow for branches and pull requests, context-budget always, health-review at the end of a phase when asked). Use at the start of every session in a project whose AGENTS.md says it follows way-of-working, and whenever it is unclear which of these skills applies.
+description: Combines the skills in this collection into one way of working — which skill applies when (software-factory for features, code-quality for every change, test-pyramid for test plans, ddd-architecture for structure, living-docs for docs, debuggability for setup and bugs, git-workflow for branches and pull requests, context-budget always). Use at the start of every session in a project whose AGENTS.md says it follows way-of-working, and whenever it is unclear which of these skills applies.
 license: MIT
 ---
 
@@ -20,7 +20,6 @@ A project opts in with one line in its `AGENTS.md` ("This project follows way-of
 | Setting up a project or service; investigating a bug or production problem | **debuggability** |
 | Creating a branch; opening, stacking or merging a pull request | **git-workflow** |
 | Always: running commands, reading files, handing work to subagents | **context-budget** |
-| At the end of a phase, or when the user asks: a look at the codebase's health as a whole | **health-review** (only when asked) |
 
 ## How they fit together
 
