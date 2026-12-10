@@ -16,7 +16,7 @@ section out only with a reason ("no UI", "none"). Sections marked *(if relevant)
 Mode: guided | autopilot (<since when, scope, branch>)
 
 ## Resume here
-<one or two lines: the next step, and anything to ask the user first>
+<one or two lines: the next step, and anything to ask the user first; true once this branch merges, so no "on branch X" or "in review">
 
 ## Slices
 Plan per slice in `04-slices.md`; the log per slice in `slices/`.
