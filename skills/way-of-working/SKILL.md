@@ -29,4 +29,10 @@ A project opts in with one line in its `AGENTS.md` ("This project follows way-of
 - software-factory's stacked pull requests per slice follow git-workflow.
 - A skill that does not fit the change at hand is skipped, not forced.
 
+## One session, many tasks
+
+- A session goes on from task to task. Between tasks, clear the context and resume from what the repo holds (with software-factory: `00-status.md`); in the middle of a task, compact it instead. Why: a clean context is cheaper and keeps the agent on the task (context-budget), and the machine, its running services and the branch stay as they are.
+- Before clearing, what lives only in the chat goes into a file or a commit, and the work is pushed.
+- Where the agent can rename its session or conversation, its title names the next step ("<project>: <topic> – <next step>"), and changes when that step does: a slice done, a pull request opened or merged, a phase started. Why: the list of sessions then shows where each one stands.
+
 If one of these skills is not installed, read it at [github.com/chrisdejager/skills](https://github.com/chrisdejager/skills).
