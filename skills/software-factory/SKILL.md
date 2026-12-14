@@ -45,6 +45,8 @@ The user picks the mode at Gate 4 and may switch at any slice boundary; it is re
 
 Per slice, in this order: build it test first with fast checks → commit → independent review → fix what is clearly right → **one** full run of the tests and quality gates on the final commit, which is the proof → check it off in `00-status.md` and write the slice log.
 
+**A small, obvious change needs no reviewer agent**: a few files, one behaviour, no new design choice (a copy or style tweak, a fix with its test, a review fix). The orchestrator reads its diff itself and says so in the pull request body. A fresh reviewer costs a whole agent run; it pays off where someone could have chosen differently, not where the diff explains itself.
+
 **Order.** A slice starts only when the slices it depends on are done, fixes included: a slice built on code with open findings builds on its bugs. Independent slices may be built at the same time, after slices 1 and 2 have set the structure, and at most three at once: more means a longer queue for review and more merge conflicts.
 
 - **Stop and ask** — work halts: a quality gate stays red after three honest attempts, an approved decision turns out wrong, a new dependency is needed, or a slice grows far beyond its plan.
