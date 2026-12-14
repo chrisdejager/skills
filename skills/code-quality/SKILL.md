@@ -27,7 +27,7 @@ After Uncle Bob's [ub-mode](https://github.com/unclebob/ub-mode) (MIT, see [LICE
 - **The quality gates are green** before a change counts as done:
   - strict static analysis, never silenced: no ignores, no baseline additions;
   - CRAP < 10 per function: split it, test it, or both;
-  - mutation testing on changed code: cover the uncovered, kill the survivors, delete dead code. In UI components with a template, survivors are reported, not chased: a screen's tests cover behaviour, not every binding;
+  - mutation testing on changed code: cover the uncovered, kill the survivors, delete dead code. In UI components with a template, survivors are reported, not chased: a screen's tests cover behaviour, not every binding; It is the slowest gate: only the diff, incremental where the tool allows, in the final run. When setting it up, tell the user what it costs;
   - real duplication removed, but not code that only looks alike;
   - every tool the project configures runs as a gate, the formatter in check mode and the linter included: a configured tool that nothing enforces is ignored;
   - the project's other gates, such as checks on its docs.
