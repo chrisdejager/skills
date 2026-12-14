@@ -29,4 +29,8 @@ A project opts in with one line in its `AGENTS.md` ("This project follows way-of
 - software-factory's stacked pull requests per slice follow git-workflow.
 - A skill that does not fit the change at hand is skipped, not forced.
 
+## Session title
+
+Where the agent can rename its session, it does so when a big new step starts: a feature, the next step after a pull request merges, or the first task after the context was cleared. The title names that step ("<project>: <topic> – <next step>").
+
 If one of these skills is not installed, read it at [github.com/chrisdejager/skills](https://github.com/chrisdejager/skills).
