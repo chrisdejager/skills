@@ -8,6 +8,8 @@ section out only with a reason ("no UI", "none"). Sections marked *(if relevant)
 ```markdown
 # Status: <feature>
 
+Source: <`docs/briefs/<name>/brief.md`, phase N> — or "none"
+
 - Gate 1 — Product: pending | in progress | APPROVED <date>
 - Gate 2 — Architecture: pending | in progress | APPROVED <date>
 - Gate 3 — Program Design: pending | in progress | APPROVED <date>
@@ -50,11 +52,16 @@ Decisions for slice N:
 ```markdown
 # Product: <feature>
 
+Source: <`docs/briefs/<name>/brief.md`, phase N> — or "none"
+
 ## Problem
 <the problem in the end user's words, not the developer's>
 
 ## Success metric
 <one real number (conversion, time, taps, tickets, …) and how it is measured>
+
+## Appetite *(if relevant)*
+<how much time this is worth, and what that rules out>
 
 ## Announcement — the blog post before the feature
 <3–6 sentences announcing it to users. If you can't write this, you're building the wrong thing.>
