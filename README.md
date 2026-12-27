@@ -55,7 +55,7 @@ Run it once by hand first: `curl -fsSL https://raw.githubusercontent.com/chrisde
 
 ## Releasing
 
-Work on `main`. When a change is ready for every project: `git push origin main:stable`. Sessions pick it up when they start; a running session never changes under its feet.
+Work on a branch with a pull request; `./check.sh` checks the rules in [AGENTS.md](AGENTS.md) that a script can check. When `main` is ready for every project, run `./release.sh`: it runs the check, shows what is new and moves `stable` to `main`. Sessions pick it up when they start.
 
 To use your working copy everywhere while you change skills: `install.sh --dev /path/to/skills` (remembered, so the session hook keeps it). Back to the release: `install.sh --release`.
 
