@@ -12,7 +12,7 @@ After Uncle Bob's [ub-mode](https://github.com/unclebob/ub-mode) (MIT, see [LICE
 
 - **Test first.** See it fail for the reason you expect, then make the smallest change that passes. A test that would still pass if every function returned nothing gets thrown out. If an honest test is impractical, say so instead of writing a bad one. Never comment out, skip or weaken a test to get to green: fix the code, or stop and ask.
 - **Data shape before logic.** Make illegal states and values impossible to construct. Parse outside input once at the boundary and trust it inside. Keep business logic pure.
-- **One decision in one place.** Smallest edit that solves the problem — but don't bolt a new requirement onto an old design: design it as if it had been there from the start, and deliver that in pieces. Take complexity out before adding any.
+- **One decision in one place**, enforced in one layer, the one that owns it, and tested there once (test-pyramid); the other layers trust it. Smallest edit that solves the problem — but don't bolt a new requirement onto an old design: design it as if it had been there from the start, and deliver that in pieces. Take complexity out before adding any.
 - **Idempotent operations.** A retry, or a rerun after a crash halfway, ends in the same state.
 - **One writer** per piece of shared mutable state, enforced by the structure.
 - **Minimal dependencies.** If it's ~30 lines, write it yourself, unless the package is the de-facto standard. Justify every new package in one line.
