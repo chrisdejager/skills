@@ -16,6 +16,7 @@ From many and fast to few and slow:
 
 Across the levels:
 
+- **Each rule is tested once, at the layer it lives in.** Component tests cover the wiring, not the domain's rules again; the client doesn't re-test the server's rules; a layer doesn't re-guard or re-test what the layer above it never offers. Why: one rule tested in every layer multiplies the tests, and each copy has to change with it.
 - **UI code**: unit tests for plain logic and state; component tests through the DOM for what the user does, with the real state and a fake backend.
 - **Tests never call outside services.** They use fakes behind the same interfaces, so the suite runs offline.
 - **Isolation**: the simplest reset that works (e.g. truncate the tables between tests), until the suite gets slow.
