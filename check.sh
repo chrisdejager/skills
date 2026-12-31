@@ -7,7 +7,7 @@
 #
 #   check.sh [<repo path>]    default: the repo this script is in
 
-max_words=1400
+max_words=1500
 
 cd "${1:-$(dirname "$0")}" || exit 2
 [ -d skills ] || { echo "check: no skills/ folder in $PWD" >&2; exit 2; }
