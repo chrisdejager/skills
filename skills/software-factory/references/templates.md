@@ -105,7 +105,13 @@ external contracts): per choice the roadmap need it protects and the cheapest fo
 
 ## Decisions
 1. <decision> — <why; alternative>
+2. <rule that matches or filters> — <why; alternative>. **Still gets through:** <the wrong result it lets pass>
 ```
+
+A rule that decides whether two things are the same, belong together or count always names what it still lets through,
+and the gate's summary asks whether that is acceptable. Example: "A search result is our track when the artist matches
+and the length differs by at most 3 seconds. Still gets through: another track by the same artist that is as long.
+Acceptable?" Read like that, the user asks for the title to match too, before anything is built.
 
 ## `03-program-design.md` — Gate 3, the step everyone skips
 

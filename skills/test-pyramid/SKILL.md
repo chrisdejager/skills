@@ -8,7 +8,7 @@ license: MIT
 
 From many and fast to few and slow:
 
-- **Unit tests, the most**: one unit on its own, no I/O.
+- **Unit tests, the most**: one unit on its own, no I/O. Enforce it: run this suite with the database out of reach, so a test that needs one fails there.
 - **Sociable unit tests, where it matters**: a group of units working together (a use case with its domain objects), still in memory, with fakes only at the edge.
 - **Integration tests, fewer**: real infrastructure (the database with fixtures, HTTP through the real application), for what only shows up there: mapping, queries, wiring, serialization.
 - **Acceptance scenarios, few**: only what a non-technical person should read and confirm, in the language of the spec. They are defined by who reads them, not by a level: run them at the lowest level that proves the behaviour.

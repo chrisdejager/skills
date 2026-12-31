@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests, minimal dependencies, and objective gates (strict static analysis, CRAP, mutation testing). Use for every code change; where an agent works on its own, these gates replace a human's step-by-step review.
+description: Rules for how code is written and verified on every change, after Uncle Bob's ub-mode — test first, illegal states impossible, idempotent operations, honest behaviour tests, minimal dependencies, and objective gates (strict static analysis, CRAP, full line coverage, mutation testing). Use for every code change; where an agent works on its own, these gates replace a human's step-by-step review.
 license: MIT
 ---
 
@@ -27,11 +27,13 @@ After Uncle Bob's [ub-mode](https://github.com/unclebob/ub-mode) (MIT, see [LICE
 - **The quality gates are green** before a change counts as done:
   - strict static analysis, never silenced: no ignores, no baseline additions;
   - CRAP < 10 per function: split it, test it, or both;
-  - mutation testing on changed code: cover the uncovered, kill the survivors, delete dead code. In UI components with a template, survivors are reported, not chased: a screen's tests cover behaviour, not every binding. It is the slowest gate: run it on the diff only, incrementally where the tool allows, in the final run; when setting it up, tell the user what it costs;
+  - every line run by a test, all kinds of tests together, on all code. Code where a test makes no sense (a framework's boot file) is left out in one visible place, with its reason, after the user has seen the list; an ignore comment in the code doesn't count;
+  - mutation testing on the changed code that unit tests cover, running only those unit tests: kill the survivors, delete dead code, and ignore an equivalent mutant per method, with its reason, rather than bend the code around it. Code that only slower tests reach, screens included, is not mutated; the line coverage above shows it is tested. Why: slower tests cost a run per mutant. Run it on the diff only, incrementally where the tool allows, in the final run; when setting it up, tell the user what it costs;
   - real duplication removed, but not code that only looks alike;
   - every tool the project configures runs as a gate, the formatter in check mode and the linter included: a configured tool that nothing enforces is ignored;
   - the project's other gates, such as checks on its docs.
-- **Check small, prove once.** While building, run only the fastest check that covers the change. Run the full tests and gates once, on the final commit: that run is the proof. Now and then, mutate all code.
+- **A gate must be able to fail.** See every new or changed gate go red once, for the reason it exists. Missing input is red, never "nothing to do": an unknown base branch, a report that isn't there, a run without tests. Remove the old report before each run. For mutation testing, also do a run that changes nothing: every mutant must survive it. Why: a gate that checks nothing looks exactly like a gate that passes.
+- **Check small, prove once.** While building, run only the fastest check that covers the change. Run the full tests and gates once, on the final commit: that run is the proof. Now and then, mutate all unit-tested code.
 
 ## Comments
 
