@@ -63,6 +63,10 @@ Decisions for slice N:
 **In:** <…>
 **Out (later):** <…>
 
+## Use cases
+- Now: <what the user wants to get done, one line each: "plan two sessions for one task">
+- Likely later: <from the roadmap; not built now, but Gate 2 checks the domain against them>
+
 ## Behaviour rules *(if relevant)*
 - <rules the user states in their own words: "a new item goes to the bottom">
 
@@ -77,6 +81,11 @@ HTML, one file per screen, no framework or build step, iterated until the user s
 
 ```markdown
 # Architecture: <feature>
+
+## Domain — agreed with the user before the rest of this doc is written
+<the concepts and their words (the glossary's), their rules and events; what is one thing and what are two; a diagram>
+<the core types' public API: signatures only, no columns>
+<per use case of Gate 1, now and later: how the domain expresses it, or that it can't>
 
 ## Fit
 <which existing modules or services it touches, and how; a C4 context/container diagram>
@@ -107,6 +116,15 @@ external contracts): per choice the roadmap need it protects and the cheapest fo
 1. <decision> — <why; alternative>
 2. <rule that matches or filters> — <why; alternative>. **Still gets through:** <the wrong result it lets pass>
 ```
+
+**The domain comes first.** Ask of every two concepts that overlap (two dates, two states, two kinds of length)
+whether they are one, and of every concept whether a use case needs more than one of it. Show it to the user and get a
+yes, then write the rest. Columns are only the mapping of these types, so storage never decides their shape. A
+feature without new concepts or rules says so in one line.
+
+**One owner per rule.** A result the client shows at once while the server stays the authority means the logic exists
+twice, with tests on both sides. Ask the user, per case, whether that instant feedback is worth it. Without a yes, the
+server decides and the client shows its answer.
 
 A rule that decides whether two things are the same, belong together or count always names what it still lets through,
 and the gate's summary asks whether that is acceptable. Example: "A search result is our track when the artist matches
