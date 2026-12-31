@@ -29,6 +29,12 @@ A project opts in with one line in its `AGENTS.md` ("This project follows way-of
 - software-factory's stacked pull requests per slice follow git-workflow.
 - A skill that does not fit the change at hand is skipped, not forced.
 
+## Talking with the user
+
+- **Plain words.** A term the user hasn't used and the glossary doesn't have gets a one-line meaning the first time. A translated term is checked: does it say the same in the user's language?
+- **A choice comes with a visual where that helps**: a mockup, a diagram, an example with real data.
+- **An option that breaks a project rule** comes with a code sketch and an honest size, everything it drags in included, before it is recommended. Why: "40 lines" that also needs a listener and a workaround is a different choice.
+
 ## Session title
 
 Where the agent can rename its session, it does so when a big new step starts: a feature, the next step after a pull request merges, or the first task after the context was cleared. The title names that step ("<project>: <topic> – <next step>").

@@ -29,6 +29,8 @@ The structure of an application, whatever its language or framework. The concret
 
 ## The model
 
+- **The domain before the architecture.** First the use cases, concepts, events and language, and which context owns them; then storage, endpoints and screens. The core types' public API is designed before any table: columns are the mapping's business.
+- **Overlapping fields may be one concept.** Two fields that share rules or a shape are a question to answer with the user, before both are built.
 - Aggregates guard their own invariants. A rule spanning aggregates lives in a domain service.
 - Aggregates record domain events; the application layer collects and dispatches them explicitly.
 - Domain errors are domain exceptions. Mapping them to status codes or messages happens at the edge, one map per context.
